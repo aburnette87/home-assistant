@@ -99,6 +99,15 @@ After the user approves:
    apply as above.
 4. Keep the working branch. The user doesn't delete merged branches.
 
+## After a Home Assistant upgrade
+
+`HA_VERSION` (no dot) is the Core version shown by the README badge.
+`.HA_VERSION` is HA's own file: it's ignored, so never track it. After an
+upgrade, read the Core version through ha-mcp, write it to `HA_VERSION` (just
+the version and a newline), and commit it on a branch, such as
+`chore/ha-<version>` or the branch that's already open. It goes through the
+normal test loop and reaches the badge when it merges to `main`.
+
 ## Rollback
 
 `shell_command.git_deploy` with `{"branch": "main"}`, then the config check,
