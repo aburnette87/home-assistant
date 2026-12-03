@@ -13,26 +13,30 @@ order:
     exact: true
     order: 3
 
-  - item: "Map"
+  - item: "HA-MCP"
     exact: true
     order: 4
 
-  - item: "Activity"
+  - item: "Map"
     exact: true
     order: 5
 
-  - item: "Calendar"
+  - item: "Activity"
     exact: true
     order: 6
 
-  - item: "HACS"
+  - item: "Calendar"
     exact: true
     order: 7
 
-  - item: "Studio Code Server"
+  - item: "HACS"
     exact: true
     order: 8
 
-  - item: "ESPHome Builder"
+  - item: "Studio Code Server"
     exact: true
     order: 9
+
+  - item: "ESPHome Builder"
+    exact: true
+    order: 10

@@ -1,0 +1,13 @@
+shell_command:
+  # Read-only: shows that git works inside the core container, plus the
+  # current branch, local changes and the origin URL of /config.
+  git_probe: >-
+    git --version &&
+    git -c safe.directory=/config -C /config status --short --branch &&
+    git -c safe.directory=/config -C /config remote -v
+
+  # Deploy a branch into /config: refuses a dirty tree, then runs
+  # fetch, switch and pull --ff-only. See tools/git_deploy.sh.
+  # Because the command is templated, HA runs it without a shell, so
+  # the branch is passed as one argument and can't inject commands.
+  git_deploy: "/bin/sh /config/tools/git_deploy.sh {{ branch }}"
