@@ -1,0 +1,32 @@
+{
+  "tools": {
+    "ha_manage_backup": "pinned",
+    "ha_get_overview": "pinned",
+    "ha_report_issue": "pinned",
+    "ha_search": "pinned",
+    "ha_config_get_automation": "pinned",
+    "ha_config_set_automation": "disabled",
+    "ha_get_skill_guide": "pinned",
+    "ha_config_set_calendar_event": "disabled",
+    "ha_config_set_dashboard": "disabled",
+    "ha_config_set_dashboard_resource": "disabled",
+    "ha_config_set_group": "disabled",
+    "ha_config_set_helper": "disabled",
+    "ha_config_set_category": "disabled",
+    "ha_config_set_label": "disabled",
+    "ha_config_set_scene": "disabled",
+    "ha_config_set_script": "disabled",
+    "ha_config_remove_automation": "disabled",
+    "ha_config_remove_calendar_event": "disabled",
+    "ha_config_remove_group": "disabled",
+    "ha_config_remove_category": "disabled",
+    "ha_config_remove_label": "disabled",
+    "ha_config_remove_scene": "disabled",
+    "ha_config_remove_script": "disabled",
+    "ha_config_delete_dashboard": "disabled",
+    "ha_manage_blueprints": "disabled",
+    "ha_config_list_helpers": "enabled",
+    "ha_remove_helpers_integrations": "enabled"
+  },
+  "llm_api": {}
+}
