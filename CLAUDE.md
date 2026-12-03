@@ -37,9 +37,14 @@ Everything is YAML-mode. There are no UI-managed automations, scripts or dashboa
 3. **Branch from an up-to-date `main`**, named `fix/...` or `feature/...`.
    Never commit to `main` directly.
 4. **Never merge to `main` without the user's explicit OK** in chat.
-5. **Never end a session with HA on a working branch** without saying so
+5. **Ask before any ha-mcp write that isn't a deploy, a reload or a test.** That covers
+   `ha_set_entity`, `ha_set_device`, `ha_set_integration`, `ha_remove_*`,
+   `ha_manage_app`, `ha_restart` and service calls with physical effects. Entity, device and
+   integration changes live in `.storage`, which Git doesn't track. They can't be
+   reviewed or rolled back through this repo.
+6. **Never end a session with HA on a working branch** without saying so
    clearly. The goal at rest is HA on `main` with a clean tree.
-6. Match the existing style: one item per file in split directories, LF line
+7. Match the existing style: one item per file in split directories, LF line
    endings (`.gitattributes`), 2-space YAML indent.
 
 ## Deploy → validate → apply → test loop

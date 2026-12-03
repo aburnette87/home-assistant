@@ -1,11 +1,13 @@
 # Ignore specific files
 .ha_run.lock
+.HA_VERSION
 secrets.yaml
 
 # Ignore broad directories
 __pycache__
 .cache
 .claude
+.ha_mcp
 .cloud
 .ssh
 .storage
