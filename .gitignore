@@ -7,7 +7,7 @@ secrets.yaml
 __pycache__
 .cache
 .claude
-.ha_mcp
+.ha_mcp/*
 .cloud
 .ssh
 .storage
@@ -36,3 +36,6 @@ hass-emulated-hue
 *.pyc
 *.sqlite
 *.tgz
+
+# Exclude specific files from being ignored
+!.ha_mcp/tool_config.json
