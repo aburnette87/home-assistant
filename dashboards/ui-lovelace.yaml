@@ -25,49 +25,27 @@ views:
     sections:
       # ===== Doors & Motion (Vivint) =====
       - type: grid
+        title: Doors & Motion
         column_span: 3
         cards:
-          - type: heading
-            heading: Doors & Motion
-            heading_style: subtitle
-            icon: mdi:shield-home
-            badges:
-              - type: entity
-                entity: binary_sensor.dining_room_motion_sensor
+          - type: glance
+            columns: 6
+            show_state: true
+            grid_options:
+              columns: full
+            entities:
+              - entity: binary_sensor.dining_room_motion_sensor
                 name: Dining Room Motion
-                state_content:
-                  - name
-                  - state
-              - type: entity
-                entity: binary_sensor.dining_room_sliding_door
+              - entity: binary_sensor.dining_room_sliding_door
                 name: Dining Room Slider
-                state_content:
-                  - name
-                  - state
-              - type: entity
-                entity: binary_sensor.front_door
+              - entity: binary_sensor.front_door
                 name: Front Door
-                state_content:
-                  - name
-                  - state
-              - type: entity
-                entity: binary_sensor.interior_garage_door
+              - entity: binary_sensor.interior_garage_door
                 name: Garage Entry Door
-                state_content:
-                  - name
-                  - state
-              - type: entity
-                entity: binary_sensor.kitchen_sliding_door
+              - entity: binary_sensor.kitchen_sliding_door
                 name: Kitchen Slider
-                state_content:
-                  - name
-                  - state
-              - type: entity
-                entity: binary_sensor.master_sliding_door
+              - entity: binary_sensor.master_sliding_door
                 name: Master Slider
-                state_content:
-                  - name
-                  - state
 
       # ===== At a glance =====
       - type: grid
