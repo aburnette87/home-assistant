@@ -36,15 +36,22 @@ Everything is YAML-mode. There are no UI-managed automations, scripts or dashboa
    reference them with `!secret`.
 3. **Branch from an up-to-date `main`**, named `fix/...` or `feature/...`.
    Never commit to `main` directly.
-4. **Never merge to `main` without the user's explicit OK** in chat.
-5. **Ask before any ha-mcp write that isn't a deploy, a reload or a test.** That covers
+4. **Never merge into `main`.** No `gh pr merge`, no local merge, no push to
+   `main`, even if asked in passing. The user reviews and merges every PR on GitHub.
+5. **Every PR links an issue.** If the user names one, use it. Otherwise,
+   create one with `gh issue create` before opening the PR: a short title, a
+   summary of the request, and the `bug`, `enhancement` or `documentation`
+   label as fits. Tell the user its number. The PR body must contain `Closes #N`.
+6. **Ask before any ha-mcp write that isn't a deploy, a reload or a test.** That covers
    `ha_set_entity`, `ha_set_device`, `ha_set_integration`, `ha_remove_*`,
    `ha_manage_app`, `ha_restart` and service calls with physical effects. Entity, device and
    integration changes live in `.storage`, which Git doesn't track. They can't be
    reviewed or rolled back through this repo.
-6. **Never end a session with HA on a working branch** without saying so
-   clearly. The goal at rest is HA on `main` with a clean tree.
-7. Match the existing style: one item per file in split directories, LF line
+7. **HA stays on the working branch while its PR waits for review.** That's
+   expected. Say so plainly in the report. Return HA to `main` once the user
+   says the PR is merged. Otherwise, the goal at rest is HA on `main` with a
+   clean tree.
+8. Match the existing style: one item per file in split directories, LF line
    endings (`.gitattributes`), 2-space YAML indent.
 
 ## Deploy → validate → apply → test loop
@@ -82,21 +89,32 @@ Use ha-mcp for everything on the HA side.
    - Read `ha_get_logs` for new errors or warnings.
    - Ask the user before you trigger anything that physically matters: locks,
      alarm, garage door, or anything that wakes people up.
-6. **Report** what changed, what you tested, and the results. Then wait for the
-   user's own testing and approval.
+6. **Open the PR** once your own tests pass:
+   `gh pr create --base main --head <branch>`. The body contains:
+   - `Closes #N`
+   - a summary of the change
+   - what was deployed, checked and tested on HA, with the results
+   - anything left for the user to test
+   - the attribution line
+
+   Report the PR link to the user and stop. HA stays on the branch for their review.
 
 On failure, fix it on the **same branch** and repeat the loop. Don't create a new branch.
+Fixes requested in review also go on the same branch: push, deploy, test, then
+comment on the PR with what changed (`gh pr comment`). Don't open a second PR.
 
-## Merge and return to main
+A change that HA never reads, such as `CLAUDE.md`, `docs/` or `README.md`, skips
+the deploy and test steps. Open the PR and say there was nothing to deploy.
 
-After the user approves:
+## After the user merges
 
-1. Open a PR with `gh pr create` if there isn't one yet. Merge it only after
-   the user's OK (for example `gh pr merge --merge`).
-2. `git switch main && git pull` locally.
-3. Call `shell_command.git_deploy` with `{"branch": "main"}`. If `main` is
+The user merges on GitHub. When they say it's merged:
+
+1. `git switch main && git pull` locally.
+2. Call `shell_command.git_deploy` with `{"branch": "main"}`. If `main` is
    identical to the tested branch, no reload is needed. Otherwise, validate and
    apply as above.
+3. Confirm HA is on `main` with a clean tree.
 4. Keep the working branch. The user doesn't delete merged branches.
 
 ## After a Home Assistant upgrade
@@ -106,7 +124,7 @@ After the user approves:
 upgrade, read the Core version through ha-mcp, write it to `HA_VERSION` (just
 the version and a newline), and commit it on a branch, such as
 `chore/ha-<version>` or the branch that's already open. It goes through the
-normal test loop and reaches the badge when it merges to `main`.
+normal test loop and reaches the badge when the user merges it to `main`.
 
 ## Rollback
 
