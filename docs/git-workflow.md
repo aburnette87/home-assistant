@@ -182,17 +182,14 @@ flowchart TD
 
 ### Step 10 — Merge the working branch into `main`
 
-Once the changes have been successfully tested and verified, merge the working branch into `main`.
+Once the changes have been successfully tested and verified, merge the working branch into `main` through a GitHub pull request.
 
-This can be accomplished through a GitHub pull request or locally using Git.
+Every pull request links an issue: its description contains `Closes #N`, so merging it closes the issue. Claude opens the pull request after its own tests pass, but **I review and merge every pull request myself**. Claude never merges into `main`.
 
-For example, when merging locally:
+To open one myself:
 
 ```
-git switch main
-git pull
-git merge fix/home-arrival-automation
-git push origin main
+gh pr create --base main --head fix/home-arrival-automation
 ```
 
 The `main` branch now contains the tested and approved configuration.
@@ -300,13 +297,13 @@ Claude Code runs on my PC, in this repository. The ha-mcp integration (the **HA-
 Claude Code (PC repo) --edit / commit / push--> GitHub (working branch)
    |-- ha-mcp: shell_command.git_deploy(branch) --> HA /config: fetch / switch / pull
    |-- ha-mcp: config check -> reload / restart -> states, traces, logs
-   |-- gh: pull request -> merge to main (after my OK) -> git_deploy(main)
+   |-- gh: issue + pull request -> I review and merge -> git_deploy(main)
 ```
 
 | Who | Does |
 | --- | --- |
-| Me | Describe the change, do my own functional testing, approve the merge |
-| Claude | Branch, edit, commit, push, deploy, validate, reload, verify with states, traces and logs, open the PR, merge after approval, return HA to `main` |
+| Me | Describe the change, do my own functional testing, review and merge every pull request |
+| Claude | Create or link the issue, branch, edit, commit, push, deploy, validate, reload, verify with states, traces and logs, open the pull request (never merge), return HA to `main` after I merge |
 | ha-mcp | Claude's access to Home Assistant: services, config check, reload/restart, states, traces, logs |
 
 Guardrails:
