@@ -1,0 +1,81 @@
+# -----------------------------------------------------------------------------
+# Automation: Stop the Hue scene loop when its lights are turned off.
+# The Nilsreiter scene scripts re-send colors in a loop and only check for
+# turned-off lights between rounds, so a round in progress turns some lights
+# back on. This catches the light.turn_off call itself, stops the loop first,
+# then repeats the turn-off once any commands already sent have landed.
+# -----------------------------------------------------------------------------
+alias: Hue Scenes - Stop Loop on Lights Off
+id: hue_scenes_stop_on_lights_off
+mode: queued
+max: 10
+
+# -----------------------------------------------------------------------------
+# Trigger: Fires on every light.turn_off call (dashboard, tile, voice, ...).
+# -----------------------------------------------------------------------------
+trigger:
+  - platform: event
+    event_type: call_service
+    event_data:
+      domain: light
+      service: turn_off
+
+# -----------------------------------------------------------------------------
+# Variables
+# scene_lights: every light that script.main_hue_scenes,
+#   script.all_hue_scenes or script.living_room_hue_scenes targets. Keep in
+#   sync with those scripts.
+# targets: the scene lights this call turns off, with light groups
+#   (light.office_hue, ...) expanded to their member lights.
+# -----------------------------------------------------------------------------
+variables:
+  scene_lights:
+    - light.office_1
+    - light.office_2
+    - light.office_3
+    - light.kitchen_1
+    - light.kitchen_2
+    - light.bar_1
+    - light.bar_2
+    - light.spotlight
+    - light.lightstrip
+    - light.right_nightstand
+    - light.left_nightstand
+  targets: >-
+    {% set sd = trigger.event.data.service_data %}
+    {% set ids = sd.entity_id | default([]) if sd is mapping else [] %}
+    {% set ids = [ids] if ids is string else ids | list %}
+    {{ expand(ids) | map(attribute='entity_id') | select('in', scene_lights) | list }}
+
+# -----------------------------------------------------------------------------
+# Conditions: A scene loop is running, and this call turns off one of its
+# lights. The repeated turn-off below finds the scripts off, so it does not
+# loop back here.
+# -----------------------------------------------------------------------------
+condition:
+  - condition: state
+    entity_id:
+      - script.main_hue_scenes
+      - script.all_hue_scenes
+      - script.living_room_hue_scenes
+    match: any
+    state: "on"
+  - condition: template
+    value_template: "{{ targets | count > 0 }}"
+
+# -----------------------------------------------------------------------------
+# Actions: Stop the scene loops, wait for in-flight color commands, then turn
+# the same lights off again.
+# -----------------------------------------------------------------------------
+action:
+  - service: script.turn_off
+    target:
+      entity_id:
+        - script.main_hue_scenes
+        - script.all_hue_scenes
+        - script.living_room_hue_scenes
+  - delay:
+      seconds: 2
+  - service: light.turn_off
+    target:
+      entity_id: "{{ targets }}"
