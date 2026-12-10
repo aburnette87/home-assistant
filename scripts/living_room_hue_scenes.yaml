@@ -11,7 +11,7 @@ use_blueprint:
     default_repeat_delay:
       hours: 0
       minutes: 0
-      seconds: 1
+      seconds: 5
     default_use_scene_brightness: false
     default_brightness: 100
     include_mode_color_temp: true
