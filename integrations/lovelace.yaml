@@ -3,6 +3,9 @@ lovelace:
   resources:
     - url: /local/community/lovelace-hue-like-light-card/hue-like-light-card.js
       type: module
+    # HACS: Nerwyn/universal-remote-card (Media view remotes)
+    - url: /local/community/universal-remote-card/universal-remote-card.min.js
+      type: module
 
   dashboards:
     dashboard-lovelace:
