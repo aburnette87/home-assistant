@@ -1,0 +1,105 @@
+# Media dashboard: one section per media player, local control only
+# (no SmartThings). Remotes use custom:universal-remote-card (HACS).
+views:
+  - type: sections
+    title: Media
+    path: media
+    icon: mdi:television-play
+    max_columns: 2
+    sections:
+      # ===== Living Room TV (Samsung QN90A + Q950A soundbar) =====
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living Room TV
+            icon: mdi:television
+            heading_style: title
+          - type: heading
+            heading: Samsung QN90A · Q950A soundbar follows the TV's volume
+            heading_style: subtitle
+          - type: media-control
+            entity: media_player.living_room
+            grid_options:
+              columns: full
+          - type: custom:universal-remote-card
+            platform: Samsung TV
+            remote_id: remote.living_room_tv
+            media_player_id: media_player.living_room_tv
+            rows:
+              - - power
+                - back
+                - home
+                - menu
+              - - dpad
+              - - volume_buttons
+              - - youtube_app
+                - plex_app
+                - crunchyroll_app
+            custom_actions:
+              # Wake-on-LAN turn-on needs the media player, not a key
+              - type: button
+                name: power
+                icon: mdi:power
+                tap_action:
+                  action: perform-action
+                  perform_action: media_player.toggle
+                  target:
+                    entity_id: media_player.living_room_tv
+              - type: button
+                name: youtube_app
+                icon: mdi:youtube
+                tap_action:
+                  action: perform-action
+                  perform_action: script.living_room_tv_launch_app
+                  data:
+                    app: youtube
+              - type: button
+                name: plex_app
+                icon: mdi:plex
+                tap_action:
+                  action: perform-action
+                  perform_action: script.living_room_tv_launch_app
+                  data:
+                    app: plex
+              - type: button
+                name: crunchyroll_app
+                icon: mdi:alpha-c-circle
+                tap_action:
+                  action: perform-action
+                  perform_action: script.living_room_tv_launch_app
+                  data:
+                    app: crunchyroll
+            grid_options:
+              columns: full
+
+      # ===== Shield TV (Nvidia Shield TV Pro, moves between rooms) =====
+      - type: grid
+        cards:
+          - type: heading
+            heading: Shield TV
+            icon: mdi:android
+            heading_style: title
+          - type: heading
+            heading: Nvidia Shield TV Pro · moves between the living room and primary bedroom
+            heading_style: subtitle
+          - type: media-control
+            entity: media_player.shield_tv
+            grid_options:
+              columns: full
+          - type: custom:universal-remote-card
+            platform: Android TV
+            remote_id: remote.shield_android_tv
+            media_player_id: media_player.shield_android_tv
+            rows:
+              - - power
+                - back
+                - home
+                - menu
+              - - dpad
+              - - volume_buttons
+                - play_pause
+              - - youtube
+                - plex
+                - crunchyroll
+            grid_options:
+              columns: full
