@@ -1,7 +1,8 @@
 # -----------------------------------------------------------------------------
 # Script: Living Room TV - Launch App
-# Purpose: Opens an app on the Samsung QN90A over the local samsungtv
-# integration. Turns the TV on first (Wake-on-LAN) if it is off.
+# Purpose: Opens an app on the Samsung QN90A over the TV's local REST API
+# (rest_command.living_room_tv_launch_app). Turns the TV on first
+# (Wake-on-LAN through the samsungtv integration) if it is off.
 # The app IDs were read from the TV's own API (port 8001,
 # /api/v2/applications/<id>).
 # -----------------------------------------------------------------------------
@@ -54,9 +55,6 @@ sequence:
           seconds: 5
 
   # Open the app
-  - action: media_player.play_media
-    target:
-      entity_id: media_player.living_room_tv
+  - action: rest_command.living_room_tv_launch_app
     data:
-      media_content_type: app
-      media_content_id: "{{ app_ids[app] }}"
+      app_id: "{{ app_ids[app] }}"

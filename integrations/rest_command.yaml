@@ -1,0 +1,10 @@
+rest_command:
+  # Open an app on the living room Samsung TV (QN90A) through the TV's
+  # local REST API. The samsungtv integration's websocket app launch is
+  # ignored by this 2021 model, but a POST to port 8001 works.
+  # The secret holds the full URL template, e.g.
+  #   http://<tv-ip>:8001/api/v2/applications/{{ app_id }}
+  living_room_tv_launch_app:
+    url: !secret living_room_tv_apps_url
+    method: post
+    timeout: 10
