@@ -1,0 +1,30 @@
+# -----------------------------------------------------------------------------
+# Automation: Turns the living room TV on with a Wake-on-LAN packet.
+# The samsungtv integration can't turn the TV on by itself. This trigger
+# gives media_player.living_room_tv a working turn_on (and toggle), used
+# by the Media dashboard, media_player.living_room and the app script.
+# Needs "Power On with Mobile" enabled on the TV.
+# -----------------------------------------------------------------------------
+alias: Living Room TV - Turn On (Wake-on-LAN)
+id: "living_room_tv_turn_on_wol"
+mode: single
+
+# -----------------------------------------------------------------------------
+# Triggers: Fires when anything asks HA to turn the TV on.
+# -----------------------------------------------------------------------------
+trigger:
+  - platform: samsungtv.turn_on
+    entity_id: media_player.living_room_tv
+
+# -----------------------------------------------------------------------------
+# Conditions: None.
+# -----------------------------------------------------------------------------
+condition: []
+
+# -----------------------------------------------------------------------------
+# Actions: Sends the magic packet to the TV's MAC address.
+# -----------------------------------------------------------------------------
+action:
+  - service: wake_on_lan.send_magic_packet
+    data:
+      mac: !secret living_room_tv_mac

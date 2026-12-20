@@ -8,6 +8,13 @@ media_player:
     name: Living Room
     unique_id: universal_living_room
     device_class: tv
+    # The Plex client stays "idle" after the TV turns off, so the TV's own
+    # state wins unless Plex is actively playing.
+    state_template: >-
+      {% set tv = states('media_player.living_room_tv') %}
+      {% set plex = states('media_player.plex_plex_for_samsung_tv_2021') %}
+      {{ plex if tv not in ['off', 'unavailable', 'unknown']
+         and plex in ['playing', 'paused', 'buffering'] else tv }}
     children:
       - media_player.plex_plex_for_samsung_tv_2021
       - media_player.living_room_tv
@@ -65,6 +72,17 @@ media_player:
     unique_id: universal_shield_tv
     device_class: tv
     browse_media_entity: media_player.shield
+    # Off when Android TV Remote says the Shield is off; otherwise the
+    # Plex or Cast play state while they play, then Android TV Remote's.
+    state_template: >-
+      {%- set atv = states('media_player.shield_android_tv') -%}
+      {%- set plex = states('media_player.plex_plex_for_android_tv_shield_android_tv') -%}
+      {%- set cast = states('media_player.shield') -%}
+      {%- set active = ['playing', 'paused', 'buffering'] -%}
+      {%- if atv in ['off', 'unavailable', 'unknown'] -%}{{ atv }}
+      {%- elif plex in active -%}{{ plex }}
+      {%- elif cast in active -%}{{ cast }}
+      {%- else -%}{{ atv }}{%- endif -%}
     children:
       - media_player.plex_plex_for_android_tv_shield_android_tv
       - media_player.shield

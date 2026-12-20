@@ -62,7 +62,7 @@ views:
               - &player_button
                 type: button
                 name: player
-                entity: input_select.media_remote
+                entity_id: input_select.media_remote
                 icon: mdi:remote-tv
                 label: "{{ value }} ▾"
                 tap_action:
