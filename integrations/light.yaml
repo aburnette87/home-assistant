@@ -1,0 +1,11 @@
+light:
+  # Primary bedroom nightstands. The other room groups (office, kitchen,
+  # bar, living room, main, all) are Zigbee2MQTT groups named
+  # light.<room>_lights; Zigbee2MQTT has no group for this room, so it
+  # is defined here with the same naming.
+  - platform: group
+    name: Primary Bedroom Lights
+    unique_id: group_primary_bedroom_lights
+    entities:
+      - light.left_nightstand
+      - light.right_nightstand
