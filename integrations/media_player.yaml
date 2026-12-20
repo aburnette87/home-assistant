@@ -57,15 +57,26 @@ media_player:
   # Plex client, Google Cast (play state and metadata), then Android TV
   # Remote (power, current app, keys). Power and volume go to Android TV
   # Remote, which works whether or not something is casting.
+  # Browsing and playing picked media go to Google Cast: the Plex client
+  # is unavailable until Plex connects, and Android TV Remote can only
+  # list app shortcuts. Cast browses the Plex library even while idle.
   - platform: universal
     name: Shield TV
     unique_id: universal_shield_tv
     device_class: tv
+    browse_media_entity: media_player.shield
     children:
       - media_player.plex_plex_for_android_tv_shield_android_tv
       - media_player.shield
       - media_player.shield_android_tv
     commands:
+      play_media:
+        action: media_player.play_media
+        target:
+          entity_id: media_player.shield
+        data:
+          media_content_id: "{{ media_content_id }}"
+          media_content_type: "{{ media_content_type }}"
       turn_on:
         action: media_player.turn_on
         target:
