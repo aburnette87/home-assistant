@@ -63,7 +63,8 @@ views:
                     app: plex
               - type: button
                 name: crunchyroll_app
-                icon: mdi:alpha-c-circle
+                # The card's built-in logo (no mdi: prefix); MDI has none.
+                icon: crunchyroll
                 tap_action:
                   action: perform-action
                   perform_action: script.living_room_tv_launch_app
