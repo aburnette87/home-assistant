@@ -91,15 +91,15 @@ views:
         columns: 3
         cards:
           - type: tile
-            entity: light.living_room_hue
+            entity: light.living_room_lights
           - type: tile
-            entity: light.kitchen_hue
+            entity: light.kitchen_lights
           - type: tile
-            entity: light.office_hue
+            entity: light.office_lights
           - type: tile
-            entity: light.bar_hue
+            entity: light.bar_lights
           - type: tile
-            entity: light.primary_bedroom_hue
+            entity: light.primary_bedroom_lights
 
       # ===== Cameras (Vivint) =====
       - type: grid

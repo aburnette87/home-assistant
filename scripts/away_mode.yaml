@@ -17,10 +17,10 @@ sequence:
     target:
       entity_id: light.master_bathroom_vanity_lights
 
-  # Turn off all grouped Hue lights
+  # Turn off all Hue lights (Zigbee2MQTT group)
   - service: light.turn_off
     target:
-      entity_id: light.all_hue
+      entity_id: light.all_lights
 
   # Turn off the ceiling fan light (if on)
   - service: light.turn_off

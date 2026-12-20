@@ -17,11 +17,11 @@ views:
             description: false
 
             entities:
-              - light.bar_hue
-              - light.kitchen_hue
-              - light.living_room_hue
-              - light.office_hue
-              - light.primary_bedroom_hue
+              - light.bar_lights
+              - light.kitchen_lights
+              - light.living_room_lights
+              - light.office_lights
+              - light.primary_bedroom_lights
 
             offClickAction: hue-screen
             onClickAction: hue-screen
@@ -37,10 +37,10 @@ views:
             description: false
 
             entities:
-              - light.bar_hue
-              - light.kitchen_hue
-              - light.living_room_hue
-              - light.office_hue
+              - light.bar_lights
+              - light.kitchen_lights
+              - light.living_room_lights
+              - light.office_lights
 
             offClickAction: hue-screen
             onClickAction: hue-screen
