@@ -1,5 +1,7 @@
-# Media dashboard: one section per media player, local control only
-# (no SmartThings). Remotes use custom:universal-remote-card (HACS).
+# Media dashboard: local control only (no SmartThings). Remotes use
+# custom:universal-remote-card (HACS). Only one player is in use at a
+# time, so input_select.media_remote picks which section shows; the
+# top button on each remote opens that dropdown.
 views:
   - type: sections
     title: Media
@@ -9,6 +11,10 @@ views:
     sections:
       # ===== Living Room TV (Samsung QN90A + Q950A soundbar) =====
       - type: grid
+        visibility:
+          - condition: state
+            entity: input_select.media_remote
+            state: Living Room TV
         cards:
           - type: heading
             heading: Living Room TV
@@ -26,6 +32,7 @@ views:
             remote_id: remote.living_room_tv
             media_player_id: media_player.living_room_tv
             rows:
+              - - player
               - - power
                 - back
                 - home
@@ -35,7 +42,42 @@ views:
               - - youtube_app
                 - plex_app
                 - crunchyroll_app
+            styles: &app_icon_styles |
+              /* Brand colors. The YouTube and Plex logos have a see-through
+                 play triangle / chevron, so a fill behind the icon colors it. */
+              #youtube::part(icon), #youtube_app::part(icon) {
+                color: rgb(255, 0, 51);
+                background: linear-gradient(rgb(255, 255, 255), rgb(255, 255, 255))
+                  center / 34% 34% no-repeat;
+              }
+              #plex::part(icon), #plex_app::part(icon) {
+                color: rgb(31, 31, 31);
+                background: linear-gradient(rgb(235, 175, 0), rgb(235, 175, 0))
+                  center / 36% 58% no-repeat;
+              }
+              #crunchyroll::part(icon), #crunchyroll_app::part(icon) {
+                color: rgb(255, 94, 0);
+              }
             custom_actions:
+              - &player_button
+                type: button
+                name: player
+                entity: input_select.media_remote
+                icon: mdi:remote-tv
+                label: "{{ value }} ▾"
+                tap_action:
+                  action: more-info
+                styles: |
+                  :host {
+                    --icon-size: 24px;
+                  }
+                  .label {
+                    font-size: 16px;
+                  }
+                  button {
+                    flex-direction: row;
+                    gap: 8px;
+                  }
               # Wake-on-LAN turn-on needs the media player, not a key
               - type: button
                 name: power
@@ -75,6 +117,10 @@ views:
 
       # ===== Shield TV (Nvidia Shield TV Pro, moves between rooms) =====
       - type: grid
+        visibility:
+          - condition: state
+            entity: input_select.media_remote
+            state: Shield TV
         cards:
           - type: heading
             heading: Shield TV
@@ -92,6 +138,7 @@ views:
             remote_id: remote.shield_android_tv
             media_player_id: media_player.shield_android_tv
             rows:
+              - - player
               - - power
                 - back
                 - home
@@ -102,5 +149,8 @@ views:
               - - youtube
                 - plex
                 - crunchyroll
+            styles: *app_icon_styles
+            custom_actions:
+              - *player_button
             grid_options:
               columns: full
