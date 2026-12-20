@@ -3,6 +3,9 @@ lovelace:
   resources:
     - url: /local/community/lovelace-hue-like-light-card/hue-like-light-card.js
       type: module
+    # HACS: Nerwyn/universal-remote-card (Media dashboard remotes)
+    - url: /local/community/universal-remote-card/universal-remote-card.min.js
+      type: module
 
   dashboards:
     dashboard-lovelace:
@@ -26,6 +29,14 @@ lovelace:
       filename: dashboards/sensor-data.yaml
       title: Sensor Data
       icon: hue:outdoor-motion-sensor-temperature
+      show_in_sidebar: true
+      require_admin: false
+
+    dashboard-media:
+      mode: yaml
+      filename: dashboards/media.yaml
+      title: Media
+      icon: mdi:television-play
       show_in_sidebar: true
       require_admin: false
 

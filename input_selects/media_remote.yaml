@@ -1,0 +1,8 @@
+# Which media player the Media dashboard shows and controls. Only one
+# player is in use at a time, so the dashboard shows one remote.
+media_remote:
+  name: Media Remote
+  icon: mdi:remote-tv
+  options:
+    - Living Room TV
+    - Shield TV

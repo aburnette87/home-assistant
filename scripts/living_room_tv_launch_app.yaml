@@ -1,0 +1,62 @@
+# -----------------------------------------------------------------------------
+# Script: Living Room TV - Launch App
+# Purpose: Opens an app on the Samsung QN90A over the TV's local REST API
+# (rest_command.living_room_tv_launch_app). Turns the TV on first
+# (Wake-on-LAN through the samsungtv integration) if it is off.
+# The app IDs were read from the TV's own API (port 8001,
+# /api/v2/applications/<id>).
+# -----------------------------------------------------------------------------
+alias: Living Room TV - Launch App
+description: Turns on the living room TV if needed and opens an app on it.
+icon: mdi:television-play
+mode: restart
+
+fields:
+  app:
+    name: App
+    description: The app to open.
+    required: true
+    example: youtube
+    selector:
+      select:
+        options:
+          - label: YouTube
+            value: youtube
+          - label: Plex
+            value: plex
+          - label: Crunchyroll
+            value: crunchyroll
+
+variables:
+  app_ids:
+    youtube: "111299001912"
+    plex: "3201512006963"
+    crunchyroll: "3202302030097"
+
+# -----------------------------------------------------------------------------
+# Sequence
+# -----------------------------------------------------------------------------
+sequence:
+  # Wake the TV if it isn't on, and give Tizen a moment to start
+  - if:
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: media_player.living_room_tv
+            state: "on"
+    then:
+      - action: media_player.turn_on
+        target:
+          entity_id: media_player.living_room_tv
+      # Up to 3 minutes: right after turning off, the TV can ignore
+      # wake packets for a few minutes (the turn-on automation retries).
+      - wait_template: "{{ is_state('media_player.living_room_tv', 'on') }}"
+        timeout: "00:03:15"
+        continue_on_timeout: false
+      - delay:
+          seconds: 5
+
+  # Open the app
+  - action: rest_command.living_room_tv_launch_app
+    data:
+      app_id: "{{ app_ids[app] }}"
