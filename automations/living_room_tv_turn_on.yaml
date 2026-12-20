@@ -8,6 +8,8 @@
 alias: Living Room TV - Turn On (Wake-on-LAN)
 id: "living_room_tv_turn_on_wol"
 mode: single
+# Presses while it is already retrying are ignored without a log warning
+max_exceeded: silent
 
 # -----------------------------------------------------------------------------
 # Triggers: Fires when anything asks HA to turn the TV on.
@@ -22,9 +24,22 @@ trigger:
 condition: []
 
 # -----------------------------------------------------------------------------
-# Actions: Sends the magic packet to the TV's MAC address.
+# Actions: Sends the magic packet to the TV's MAC address every 5 seconds
+# until the TV reports on, for up to 3 minutes. Right after being turned
+# off, the TV can ignore wake packets for about 3 minutes (seen even on
+# wired Ethernet), so one press keeps trying until the TV can wake.
 # -----------------------------------------------------------------------------
 action:
-  - service: wake_on_lan.send_magic_packet
-    data:
-      mac: !secret living_room_tv_mac
+  - repeat:
+      sequence:
+        - service: wake_on_lan.send_magic_packet
+          data:
+            mac: !secret living_room_tv_mac
+        - wait_template: "{{ is_state('media_player.living_room_tv', 'on') }}"
+          timeout: "00:00:05"
+          continue_on_timeout: true
+      until:
+        - condition: template
+          value_template: >-
+            {{ is_state('media_player.living_room_tv', 'on')
+               or repeat.index >= 36 }}
