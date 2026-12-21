@@ -77,7 +77,7 @@ Use ha-mcp for everything on the HA side.
    | `scripts*`, `blueprints/script` | `script.reload` |
    | `scenes*` | `scene.reload` |
    | `input_booleans/` | `input_boolean.reload` |
-   | `templates`, `integrations/template.yaml` | `template.reload` |
+   | a `template:` package (none today) | `template.reload` |
    | `customize/` | `homeassistant.reload_core_config` |
    | `themes/` | `frontend.reload_themes` |
    | `dashboards/*.yaml` (existing dashboard) | nothing; the browser refresh picks it up |
