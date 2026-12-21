@@ -1,0 +1,9 @@
+
+# When the left nightstand starts its sunrise fade on workdays. Used by
+# the "Primary Bedroom Left Nightstand Light on in Morning" automation.
+# No initial value, so a time set in the UI survives restarts.
+morning_light_time:
+  name: Morning Light Time
+  icon: mdi:weather-sunset-up
+  has_date: false
+  has_time: true
