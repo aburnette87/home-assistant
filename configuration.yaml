@@ -1,19 +1,19 @@
 homeassistant:
- read-only in Settings -> System -> General; apply a change with# Bootstraps the Home Assistant core configuration
- read-only in Settings -> System -> General; apply a change withpackages: !include_dir_named integrations
+  # Bootstraps the Home Assistant core configuration
+  packages: !include_dir_named integrations
 
- read-only in Settings -> System -> General; apply a change with# General settings. They must be here, not in a package: a package's
- read-only in Settings -> System -> General; apply a change with# homeassistant: block may only hold customize keys. Set here, they are
- read-only in Settings -> System -> General; apply a change with# read-only in Settings -> System -> General; apply a change with
- read-only in Settings -> System -> General; apply a change with# homeassistant.reload_core_config. The home location (and so zone.home)
- read-only in Settings -> System -> General; apply a change with# comes from secrets.yaml, which is not in this public repo.
- read-only in Settings -> System -> General; apply a change withname: Home
- read-only in Settings -> System -> General; apply a change withlatitude: !secret homeassistant_latitude
- read-only in Settings -> System -> General; apply a change withlongitude: !secret homeassistant_longitude
- read-only in Settings -> System -> General; apply a change withelevation: 0
- read-only in Settings -> System -> General; apply a change withradius: 100
- read-only in Settings -> System -> General; apply a change withunit_system: us_customary
- read-only in Settings -> System -> General; apply a change withcurrency: USD
- read-only in Settings -> System -> General; apply a change withcountry: US
- read-only in Settings -> System -> General; apply a change withtime_zone: America/New_York
- read-only in Settings -> System -> General; apply a change withlanguage: en
+  # Core settings. They must be here, not in a package: a package's
+  # homeassistant: block may only hold customize keys. Set here, they are
+  # read-only in Settings -> System -> Home information; apply a change
+  # with homeassistant.reload_core_config. The home location (and so
+  # zone.home) comes from secrets.yaml, which is not in this public repo.
+  name: Home
+  latitude: !secret homeassistant_latitude
+  longitude: !secret homeassistant_longitude
+  elevation: 0
+  radius: 100
+  unit_system: us_customary
+  currency: USD
+  country: US
+  time_zone: America/New_York
+  language: en
