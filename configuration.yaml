@@ -1,3 +1,19 @@
 homeassistant:
   # Bootstraps the Home Assistant core configuration
   packages: !include_dir_named integrations
+
+  # General settings. They must be here, not in a package: a package's
+  # homeassistant: block may only hold customize keys. Set here, they are
+  # read-only in Settings -> System -> General; apply a change with
+  # homeassistant.reload_core_config. The home location (and so zone.home)
+  # comes from secrets.yaml, which is not in this public repo.
+  name: Home
+  latitude: !secret homeassistant_latitude
+  longitude: !secret homeassistant_longitude
+  elevation: 0
+  radius: 100
+  unit_system: us_customary
+  currency: USD
+  country: US
+  time_zone: America/New_York
+  language: en
