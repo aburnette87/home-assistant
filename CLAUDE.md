@@ -40,8 +40,8 @@ Everything is YAML-mode. There are no UI-managed automations, scripts or dashboa
    `main`, even if asked in passing. The user reviews and merges every PR on GitHub.
 5. **Every PR links an issue.** If the user names one, use it. Otherwise,
    create one with `gh issue create` before opening the PR: a short title, a
-   summary of the request, and the `bug`, `enhancement` or `documentation`
-   label as fits. Tell the user its number. The PR body must contain `Closes #N`.
+   summary of the request, and the metadata from rule 9. Tell the user its
+   number. The PR body must contain `Closes #N`.
 6. **Ask before any ha-mcp write that isn't a deploy, a reload or a test.** That covers
    `ha_set_entity`, `ha_set_device`, `ha_set_integration`, `ha_remove_*`,
    `ha_manage_app`, `ha_restart` and service calls with physical effects. Entity, device and
@@ -53,6 +53,19 @@ Everything is YAML-mode. There are no UI-managed automations, scripts or dashboa
    clean tree.
 8. Match the existing style: one item per file in split directories, LF line
    endings (`.gitattributes`), 2-space YAML indent.
+9. **Set the metadata on every issue and PR.**
+   - **Issue, when you create or edit one:** labels, type and the `All Issues`
+     project. On an edit, fill in whichever of these is missing.
+     - Labels: `home assistant`, plus `bug`, `enhancement` or `documentation` as fits.
+     - Type: `Bug` for a defect, `Feature` for new or changed behavior, `Task`
+       for anything else.
+     - Create: `gh issue create --label "home assistant,<label>" --type <type> --project "All Issues"`
+     - Edit: `gh issue edit <N> --add-label "home assistant,<label>" --type <type> --add-project "All Issues"`
+   - **PR, when you open one:** assign `aburnette87` and set the same labels as
+     its issue.
+   - The project flags need the `project` token scope. If `gh` reports that it's
+     missing, ask the user to run `gh auth refresh -s project`. Until then, set
+     everything else and tell the user the project is still unset.
 
 ## Deploy → validate → apply → test loop
 
@@ -90,7 +103,8 @@ Use ha-mcp for everything on the HA side.
    - Ask the user before you trigger anything that physically matters: locks,
      alarm, garage door, or anything that wakes people up.
 6. **Open the PR** once your own tests pass:
-   `gh pr create --base main --head <branch>`. The body contains:
+   `gh pr create --base main --head <branch> --assignee aburnette87 --label "home assistant,<label>"`.
+   The body contains:
    - `Closes #N`
    - a summary of the change
    - what was deployed, checked and tested on HA, with the results

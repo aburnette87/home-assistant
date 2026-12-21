@@ -186,10 +186,19 @@ Once the changes have been successfully tested and verified, merge the working b
 
 Every pull request links an issue: its description contains `Closes #N`, so merging it closes the issue. Claude opens the pull request after its own tests pass, but **I review and merge every pull request myself**. Claude never merges into `main`.
 
-To open one myself:
+Issues and pull requests also carry consistent metadata:
+
+| Item | Labels | Type | Project | Assignee |
+| --- | --- | --- | --- | --- |
+| Issue | `home assistant`, plus `bug`, `enhancement` or `documentation` | `Bug`, `Feature` or `Task` | `All Issues` | |
+| Pull request | Same as its issue | | | `aburnette87` |
+
+Setting the project with `gh` needs the `project` token scope, which I add once with `gh auth refresh -s project`.
+
+To open a pull request myself:
 
 ```
-gh pr create --base main --head fix/home-arrival-automation
+gh pr create --base main --head fix/home-arrival-automation --assignee aburnette87 --label "home assistant,bug"
 ```
 
 The `main` branch now contains the tested and approved configuration.
