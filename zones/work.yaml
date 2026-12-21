@@ -1,0 +1,10 @@
+
+# Work. Used by the leave_work trigger in automations/ac_control.yaml and
+# the Map dashboard. The coordinates are in secrets.yaml (not in this
+# public repo).
+- name: Work
+  latitude: !secret work_latitude
+  longitude: !secret work_longitude
+  radius: 100
+  icon: mdi:map-marker
+  passive: false
