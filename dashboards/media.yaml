@@ -29,8 +29,7 @@ views:
               columns: full
           - type: custom:universal-remote-card
             platform: Samsung TV
-            remote_id: remote.living_room_tv
-            media_player_id: media_player.living_room_tv
+            media_player_id: media_player.living_room_samsung_qn90aa_75_tv
             rows:
               - - player
               - - power
@@ -78,7 +77,7 @@ views:
                     flex-direction: row;
                     gap: 8px;
                   }
-              # Wake-on-LAN turn-on needs the media player, not a key
+              # media_player.living_room retries the turn-on; a key press can't
               - type: button
                 name: power
                 icon: mdi:power
@@ -86,7 +85,142 @@ views:
                   action: perform-action
                   perform_action: media_player.toggle
                   target:
-                    entity_id: media_player.living_room_tv
+                    entity_id: media_player.living_room
+              # Samstream has no remote entity, so the card's default Samsung keys
+              # don't work. These replace them with samstream.send_keys.
+              - type: button
+                name: back
+                icon: mdi:keyboard-backspace
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_RETURN
+              - type: button
+                name: home
+                icon: mdi:home
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_HOME
+              - type: button
+                name: menu
+                icon: mdi:menu
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_MENU
+              - type: button
+                name: up
+                icon: mdi:chevron-up
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_UP
+                hold_action:
+                  action: repeat
+              - type: button
+                name: down
+                icon: mdi:chevron-down
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_DOWN
+                hold_action:
+                  action: repeat
+              - type: button
+                name: left
+                icon: mdi:chevron-left
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_LEFT
+                hold_action:
+                  action: repeat
+              - type: button
+                name: right
+                icon: mdi:chevron-right
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_RIGHT
+                hold_action:
+                  action: repeat
+              - type: button
+                name: center
+                icon: mdi:circle
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_ENTER
+              - type: button
+                name: volume_down
+                icon: mdi:volume-medium
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_VOLDOWN
+                hold_action:
+                  action: repeat
+              - type: button
+                name: volume_mute
+                icon: mdi:volume-low
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_MUTE
+              - type: button
+                name: volume_up
+                icon: mdi:volume-high
+                tap_action:
+                  action: perform-action
+                  perform_action: samstream.send_keys
+                  target:
+                    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  data:
+                    keys:
+                      - KEY_VOLUP
+                hold_action:
+                  action: repeat
               - type: button
                 name: youtube_app
                 icon: mdi:youtube
