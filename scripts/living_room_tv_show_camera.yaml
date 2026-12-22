@@ -1,0 +1,39 @@
+# -----------------------------------------------------------------------------
+# Script: Living Room TV - Show Camera
+# Purpose: Opens a camera full screen on the Samsung QN90A through Samstream,
+# which turns the TV on first if needed. The camera stays until it is closed
+# (samstream.stop_stream, or "Close camera" in the camera picker), which
+# returns to what was on before.
+# -----------------------------------------------------------------------------
+alias: Living Room TV - Show Camera
+description: Opens a camera full screen on the living room TV.
+icon: mdi:cctv
+mode: restart
+
+fields:
+  camera:
+    name: Camera
+    description: The camera to show.
+    required: true
+    example: doorbell
+    selector:
+      select:
+        options:
+          - label: Doorbell
+            value: doorbell
+          - label: Pool
+            value: pool
+          - label: Driveway
+            value: driveway
+
+# -----------------------------------------------------------------------------
+# Sequence
+# -----------------------------------------------------------------------------
+sequence:
+  - action: samstream.play_stream
+    target:
+      entity_id: media_player.living_room_samsung_qn90aa_75_tv
+    data:
+      camera: "camera.{{ camera }}"
+      label: "{{ camera | title }}"
+      corner: false

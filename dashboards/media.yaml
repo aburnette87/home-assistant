@@ -41,6 +41,7 @@ views:
               - - youtube_app
                 - plex_app
                 - crunchyroll_app
+                - camera
             styles: &app_icon_styles |
               /* Brand colors. The YouTube and Plex logos have a see-through
                  play triangle / chevron, so a fill behind the icon colors it. */
@@ -246,6 +247,19 @@ views:
                   perform_action: script.living_room_tv_launch_app
                   data:
                     app: crunchyroll
+              # Tap: doorbell full screen. Hold: pick a camera, or close it.
+              - type: button
+                name: camera
+                icon: mdi:cctv
+                tap_action:
+                  action: perform-action
+                  perform_action: script.living_room_tv_show_camera
+                  data:
+                    camera: doorbell
+                hold_action:
+                  action: more-info
+                  target:
+                    entity_id: input_select.living_room_tv_camera
             grid_options:
               columns: full
 
