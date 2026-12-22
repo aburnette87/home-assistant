@@ -1,0 +1,12 @@
+# Camera picker for the living room TV. Holding the camera button on the
+# Media dashboard opens it. automations/living_room_tv_camera_picker.yaml
+# runs the choice, then sets this back to "Choose a camera".
+living_room_tv_camera:
+  name: Show on Living Room TV
+  icon: mdi:cctv
+  options:
+    - Choose a camera
+    - Doorbell
+    - Pool
+    - Driveway
+    - Close camera

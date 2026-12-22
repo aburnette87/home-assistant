@@ -2,7 +2,7 @@
 # Script: Living Room TV - Launch App
 # Purpose: Opens an app on the Samsung QN90A over the TV's local REST API
 # (rest_command.living_room_tv_launch_app). Turns the TV on first
-# (Wake-on-LAN through the samsungtv integration) if it is off.
+# (script.living_room_tv_turn_on) if it is off.
 # The app IDs were read from the TV's own API (port 8001,
 # /api/v2/applications/<id>).
 # -----------------------------------------------------------------------------
@@ -42,15 +42,15 @@ sequence:
       - condition: not
         conditions:
           - condition: state
-            entity_id: media_player.living_room_tv
+            entity_id: media_player.living_room_samsung_qn90aa_75_tv
             state: "on"
     then:
-      - action: media_player.turn_on
-        target:
-          entity_id: media_player.living_room_tv
       # Up to 3 minutes: right after turning off, the TV can ignore
-      # wake packets for a few minutes (the turn-on automation retries).
-      - wait_template: "{{ is_state('media_player.living_room_tv', 'on') }}"
+      # wake requests for a few minutes (the turn-on script retries).
+      - action: script.turn_on
+        target:
+          entity_id: script.living_room_tv_turn_on
+      - wait_template: "{{ is_state('media_player.living_room_samsung_qn90aa_75_tv', 'on') }}"
         timeout: "00:03:15"
         continue_on_timeout: false
       - delay:

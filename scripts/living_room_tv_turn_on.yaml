@@ -1,0 +1,54 @@
+# -----------------------------------------------------------------------------
+# Script: Living Room TV - Turn On
+# Purpose: Turns the Samsung QN90A on and keeps trying until it is on. Used by
+# media_player.living_room and the app launch script.
+# Samstream's own turn_on tries once, but right after being turned off the TV
+# can ignore wake requests for about 3 minutes (seen even on wired Ethernet).
+# The retries send only Wake-on-LAN, which can never turn the TV off.
+# Needs "Power On with Mobile" enabled on the TV.
+# -----------------------------------------------------------------------------
+alias: Living Room TV - Turn On
+description: Turns on the living room TV, retrying for up to 3 minutes.
+icon: mdi:television
+mode: single
+# Presses while it is already retrying are ignored without a log warning
+max_exceeded: silent
+
+# -----------------------------------------------------------------------------
+# Sequence
+# -----------------------------------------------------------------------------
+sequence:
+  - condition: not
+    conditions:
+      - condition: state
+        entity_id: media_player.living_room_samsung_qn90aa_75_tv
+        state: "on"
+
+  # The retries below still run if this first attempt fails
+  - action: media_player.turn_on
+    target:
+      entity_id: media_player.living_room_samsung_qn90aa_75_tv
+    continue_on_error: true
+
+  # Wake-on-LAN every 5 seconds until the TV reports on, for up to 3 minutes
+  - repeat:
+      sequence:
+        - wait_template: >-
+            {{ is_state('media_player.living_room_samsung_qn90aa_75_tv', 'on') }}
+          timeout: "00:00:05"
+          continue_on_timeout: true
+        - if:
+            - condition: not
+              conditions:
+                - condition: state
+                  entity_id: media_player.living_room_samsung_qn90aa_75_tv
+                  state: "on"
+          then:
+            - action: wake_on_lan.send_magic_packet
+              data:
+                mac: !secret living_room_tv_mac
+      until:
+        - condition: template
+          value_template: >-
+            {{ is_state('media_player.living_room_samsung_qn90aa_75_tv', 'on')
+               or repeat.index >= 36 }}
