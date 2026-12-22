@@ -25,18 +25,25 @@ order:
     exact: true
     order: 6
 
-  - item: "Calendar"
-    exact: true
+  # Settings > System > Logs. Only admins can open it.
+  - new_item: true
+    item: "Logger"
+    href: "/config/logs"
+    icon: "mdi:math-log"
     order: 7
 
-  - item: "HACS"
+  - item: "Calendar"
     exact: true
     order: 8
 
-  - item: "Studio Code Server"
+  - item: "HACS"
     exact: true
     order: 9
 
-  - item: "ESPHome Builder"
+  - item: "Studio Code Server"
     exact: true
     order: 10
+
+  - item: "ESPHome Builder"
+    exact: true
+    order: 11

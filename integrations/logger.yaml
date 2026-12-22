@@ -1,0 +1,25 @@
+# Logger: hides known, harmless messages so real problems stand out.
+# How to add a filter or debug an integration: docs/logging.md
+# Applied at startup only, so a change here needs a full restart.
+logger:
+  # Same level as Home Assistant's own default.
+  default: warning
+
+  # Regular expressions, per logger. A filter only covers messages from the
+  # exact logger named here, not from loggers below it. Keep them narrow, so
+  # other messages from the same logger still show.
+  filters:
+    # Plex server poll. The integration works regardless.
+    plexapi:
+      - "child index out of range"
+
+    # blueprints/script/nilsreiter/ha-scenes.yaml reads optional fields
+    # without checking that they are set.
+    homeassistant.helpers.template:
+      - "'(my_scene|use_scene_brightness|brightness)' is undefined when rendering '\\{% if my_scene %\\}"
+      - "'repeat_delay' is undefined when rendering '\\{\\{ iif\\(repeat_delay"
+
+    # The FPL custom integration sets an invalid state class on its kWh
+    # sensors. Reported at every startup.
+    homeassistant.components.sensor:
+      - "^Entity sensor\\.fpl_\\w+ .* is using state class 'measurement' which is impossible"
