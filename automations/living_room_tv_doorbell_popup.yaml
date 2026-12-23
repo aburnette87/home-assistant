@@ -3,6 +3,10 @@
 # doorbell detects motion. The picture appears in a corner over whatever is
 # playing, without pausing it. Needs the Samstream integration (Marketplace)
 # and its app on the TV.
+#
+# automations/living_room_tv_driveway_popup.yaml does the same for the driveway.
+# The TV shows one popup at a time. This one replaces the driveway's, but the
+# driveway's never replaces this one.
 # -----------------------------------------------------------------------------
 alias: Living Room TV - Doorbell Popup
 id: "living_room_tv_doorbell_popup"
@@ -33,7 +37,8 @@ condition:
         state: Samstream
 
 # -----------------------------------------------------------------------------
-# Actions: Shows the camera in the top right corner for 30 seconds.
+# Actions: Shows the camera in the top right corner for 30 seconds. The delay
+# keeps this running while the popup is up, which holds back the driveway popup.
 # -----------------------------------------------------------------------------
 action:
   - action: samstream.play_stream
@@ -47,3 +52,5 @@ action:
       corner: true
       corner_position: top_right
       corner_size: medium
+  - delay:
+      seconds: 30
