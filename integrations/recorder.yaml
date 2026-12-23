@@ -1,5 +1,5 @@
 # Recorder: keeps entities that flood the database out of it.
-# How to change the list: docs/logging.md
+# How to change the list: docs/recorder.md
 # Applied at startup only, so a change here needs a full restart.
 #
 # An excluded entity still works everywhere, automations included. It only

@@ -43,14 +43,3 @@ The **Activity** page shows what happened in the house, not errors. [`integratio
 2. Deploy it and restart Home Assistant. Logbook has no reload.
 
 Hidden entities are still recorded. To see one, open the entity itself, or choose it as a target on the Activity page. To show it again, remove its line and restart.
-
-## Stop recording an entity
-
-The recorder database holds history and the Activity page's entries. It's part of every backup. [`integrations/recorder.yaml`](../integrations/recorder.yaml) lists the entities it leaves out because they write far more than they're worth. Anything not listed is recorded for 10 days.
-
-1. Find the busiest entities: **Settings > System > Storage** shows the database size per entity.
-2. Check that nothing needs the entity's history, such as a history graph in `dashboards/`. Automations don't.
-3. Add the entity under `entities`, with a comment that says why.
-4. Deploy it and restart Home Assistant. Recorder has no reload.
-
-Rows already recorded are removed by the nightly purge within 10 days. The file itself shrinks at the monthly repack, on the second Sunday. To do both now, run `recorder.purge_entities` for the entity with `keep_days: 0`, then `recorder.purge` with `repack: true`, in **Tools > Actions**. Purged history can't be recovered.

@@ -9,3 +9,5 @@ The badge shows the Home Assistant Core version that the configuration on `main`
 See [docs/git-workflow.md](docs/git-workflow.md) for how changes are developed, tested and deployed.
 
 See [docs/logging.md](docs/logging.md) for how to read, trace and filter the Home Assistant log and the Activity page.
+
+See [docs/recorder.md](docs/recorder.md) for how to control what Home Assistant records and the size of its database.
