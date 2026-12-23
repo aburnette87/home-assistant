@@ -14,9 +14,9 @@ mode: single
 max_exceeded: silent
 
 # -----------------------------------------------------------------------------
-# Triggers: Fires when the doorbell camera detects motion. The event also fires
-# again while the motion sensor is still on, so it catches motion that lasts
-# longer than the popup.
+# Triggers: Fires when the doorbell camera detects motion. The event fires with
+# the sensor, then again a few seconds later, so it is a second chance if the
+# first attempt fails.
 # -----------------------------------------------------------------------------
 trigger:
   - trigger: motion.detected
