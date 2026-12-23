@@ -1,0 +1,47 @@
+# Logbook: hides routine entries so real activity stands out on the Activity page.
+# How to change the list: docs/logging.md
+# Applied at startup only, so a change here needs a full restart.
+#
+# This only affects the Activity page. Everything is still recorded, so history
+# graphs, automations and an entity's own activity aren't affected.
+logbook:
+  exclude:
+    domains:
+      # Firmware and app updates have their own page in Settings.
+      - update
+      - weather
+
+    entity_globs:
+      # Phone reporting on itself. Its device_tracker and the person stay visible.
+      - "sensor.sm_s908u_*"
+      - "binary_sensor.sm_s908u_*"
+
+      # Repeats each camera's motion binary_sensor. Doorbell presses stay visible.
+      - "event.*_camera_motion"
+
+      # Repeats media_player.living_room, which shows what is playing.
+      - "*.living_room_samsung_qn90aa_75_tv*"
+
+      # Background housekeeping.
+      - "event.backup_*"
+      - "sensor.backup_*"
+      - "sensor.sun_*"
+      - "number.garage_door_controller_*"
+      - "*.office_entity_assistant_*"
+
+    entities:
+      # Repeats media_player.living_room.
+      - media_player.plex_plex_for_samsung_tv_2021
+
+      # Repeats media_player.shield_tv, which combines these.
+      - media_player.shield
+      - media_player.shield_android_tv
+      - media_player.plex_plex_for_android_tv_shield_android_tv
+      - media_player.plex_plex_cast_chromecast
+      - remote.shield_android_tv
+
+      # Helpers for the TV remote and camera picker.
+      - input_select.living_room_tv_camera
+      - input_select.media_remote
+
+      - sun.sun

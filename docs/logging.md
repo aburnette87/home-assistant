@@ -34,3 +34,12 @@ Fix the cause if you can. Filter a message only if it's harmless and can't be fi
 3. Deploy it and restart Home Assistant. Logger has no reload.
 
 To see a hidden message again, remove its filter and restart.
+
+## Hide an entity from Activity
+
+The **Activity** page shows what happened in the house, not errors. [`integrations/logbook.yaml`](../integrations/logbook.yaml) lists what it leaves out. Anything not listed shows, including new entities.
+
+1. Add the entity under `entities`, a pattern under `entity_globs`, or a whole domain under `domains`. Add a comment that says why.
+2. Deploy it and restart Home Assistant. Logbook has no reload.
+
+Hidden entities are still recorded. To see one, open the entity itself, or choose it as a target on the Activity page. To show it again, remove its line and restart.
