@@ -1,0 +1,24 @@
+# Recorder: keeps entities that flood the database out of it.
+# How to change the list: docs/logging.md
+# Applied at startup only, so a change here needs a full restart.
+#
+# An excluded entity still works everywhere, automations included. It only
+# loses its history and its entries on the Activity page.
+# Retention stays at Home Assistant's default of 10 days.
+recorder:
+  exclude:
+    entities:
+      # These scripts loop, and write a row at every step while they run.
+      - script.all_hue_scenes
+      - script.light_sunrise
+      - script.living_room_hue_scenes
+      - script.main_hue_scenes
+
+      # Light groups. Each repeats its member lights, which stay recorded.
+      - light.all_lights
+      - light.bar_lights
+      - light.kitchen_lights
+      - light.living_room_lights
+      - light.main_lights
+      - light.office_lights
+      - light.primary_bedroom_lights
