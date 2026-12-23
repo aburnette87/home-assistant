@@ -7,3 +7,5 @@ My Home Assistant `/config` directory, kept as configuration-as-code. All config
 The badge shows the Home Assistant Core version that the configuration on `main` was last tested against. It reads from [`HA_VERSION`](HA_VERSION).
 
 See [docs/git-workflow.md](docs/git-workflow.md) for how changes are developed, tested and deployed.
+
+See [docs/logging.md](docs/logging.md) for how to read, trace and filter the Home Assistant log.

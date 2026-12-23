@@ -1,6 +1,9 @@
+# Left nav, read by the custom-sidebar plugin (integrations/frontend.yaml).
+# After a change, only a browser refresh is needed.
 title: "My Home"
 
 order:
+  # ===== Control =====
   - item: "Home"
     exact: true
     order: 1
@@ -9,34 +12,53 @@ order:
     exact: true
     order: 2
 
-  - item: "Sensor Data"
+  - item: "Media"
     exact: true
     order: 3
+    divider: true
 
-  - item: "HA-MCP"
+  # ===== History =====
+  - item: "Sensor Data"
     exact: true
     order: 4
 
-  - item: "Map"
+  - item: "Activity"
     exact: true
     order: 5
 
-  - item: "Activity"
-    exact: true
+  # Settings > System > Logs. Only admins can open it.
+  - new_item: true
+    item: "Logger"
+    href: "/config/logs"
+    icon: "mdi:math-log"
     order: 6
+    divider: true
 
-  - item: "Calendar"
+  # ===== Edit =====
+  - item: "File editor"
     exact: true
     order: 7
 
-  - item: "HACS"
+  - item: "Studio Code Server"
     exact: true
     order: 8
 
-  - item: "Studio Code Server"
-    exact: true
-    order: 9
-
+  # ===== Bottom, above Settings and Notifications =====
   - item: "ESPHome Builder"
     exact: true
+    bottom: true
+    order: 9
+
+  - item: "HA-MCP"
+    exact: true
+    bottom: true
     order: 10
+
+  # ===== Hidden =====
+  - item: "Map"
+    exact: true
+    hide: true
+
+  - item: "Calendar"
+    exact: true
+    hide: true
