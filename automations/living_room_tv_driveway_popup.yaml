@@ -1,0 +1,68 @@
+# -----------------------------------------------------------------------------
+# Automation: Shows the driveway camera on the living room TV when the
+# driveway detects motion. The picture appears in a corner over whatever is
+# playing, without pausing it. Needs the Samstream integration (Marketplace)
+# and its app on the TV.
+#
+# automations/living_room_tv_doorbell_popup.yaml does the same for the doorbell.
+# The TV shows one popup at a time, and the doorbell's takes priority.
+# -----------------------------------------------------------------------------
+alias: Living Room TV - Driveway Popup
+id: "living_room_tv_driveway_popup"
+mode: single
+max_exceeded: silent
+
+# -----------------------------------------------------------------------------
+# Triggers: Fires when the driveway camera detects motion. The event also fires
+# again while the motion sensor is still on, so it catches motion that lasts
+# longer than the popup.
+# -----------------------------------------------------------------------------
+trigger:
+  - trigger: motion.detected
+    target:
+      entity_id: binary_sensor.driveway_motion
+  - trigger: event.received
+    target:
+      entity_id: event.garage_driveway_camera_motion
+    options:
+      event_type:
+        - motion_detected
+
+# -----------------------------------------------------------------------------
+# Conditions: Only while the TV is on (Samstream would otherwise turn it on),
+# and not while a camera is already open full screen. The popup would replace
+# that camera, then close it after 30 seconds. Also not while the doorbell popup
+# is up, so someone at the door stays on screen.
+# -----------------------------------------------------------------------------
+condition:
+  - condition: state
+    entity_id: media_player.living_room_samsung_qn90aa_75_tv
+    state: "on"
+  - condition: not
+    conditions:
+      - condition: state
+        entity_id: sensor.living_room_samsung_qn90aa_75_tv_current_app
+        state: Samstream
+  - condition: state
+    entity_id: automation.living_room_tv_doorbell_popup
+    attribute: current
+    state: 0
+
+# -----------------------------------------------------------------------------
+# Actions: Shows the camera in the top right corner for 30 seconds. The delay
+# keeps this running while the popup is up, so repeat motion doesn't redraw it.
+# -----------------------------------------------------------------------------
+action:
+  - action: samstream.play_stream
+    target:
+      entity_id: media_player.living_room_samsung_qn90aa_75_tv
+    data:
+      camera: camera.driveway
+      label: Driveway
+      message: Motion in the driveway
+      duration: 30
+      corner: true
+      corner_position: top_right
+      corner_size: medium
+  - delay:
+      seconds: 30
