@@ -13,20 +13,12 @@ mode: single
 max_exceeded: silent
 
 # -----------------------------------------------------------------------------
-# Triggers: Fires when the driveway camera detects motion. The event fires with
-# the sensor, then again a few seconds later, so it is a second chance if the
-# first attempt fails.
+# Triggers: Fires when the driveway camera detects motion.
 # -----------------------------------------------------------------------------
 trigger:
   - trigger: motion.detected
     target:
       entity_id: binary_sensor.driveway_motion
-  - trigger: event.received
-    target:
-      entity_id: event.garage_driveway_camera_motion
-    options:
-      event_type:
-        - motion_detected
 
 # -----------------------------------------------------------------------------
 # Conditions: Only while the TV is on (Samstream would otherwise turn it on),
@@ -49,8 +41,7 @@ condition:
     state: 0
 
 # -----------------------------------------------------------------------------
-# Actions: Shows the camera in the top right corner for 30 seconds. The delay
-# keeps this running while the popup is up, so repeat motion doesn't redraw it.
+# Actions: Shows the camera in the top right corner for 30 seconds.
 # -----------------------------------------------------------------------------
 action:
   - action: samstream.play_stream
@@ -64,5 +55,3 @@ action:
       corner: true
       corner_position: top_right
       corner_size: medium
-  - delay:
-      seconds: 30
