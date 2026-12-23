@@ -2,8 +2,9 @@
 # How to change the list: docs/logging.md
 # Applied at startup only, so a change here needs a full restart.
 #
-# This only affects the Activity page. Everything is still recorded, so history
-# graphs, automations and an entity's own activity aren't affected.
+# This only affects the Activity page. Entities hidden here are still recorded,
+# so history graphs, automations and an entity's own activity aren't affected.
+# integrations/recorder.yaml lists what isn't recorded at all.
 logbook:
   exclude:
     domains:
