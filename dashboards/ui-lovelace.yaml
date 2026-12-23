@@ -101,6 +101,22 @@ views:
           - type: tile
             entity: light.primary_bedroom_lights
 
+      # ===== Ceiling Fan (Big Ass Fans) =====
+      # Tapping a tile's icon turns the light or fan on and off.
+      - type: grid
+        title: Ceiling Fan
+        cards:
+          - type: tile
+            entity: light.ceiling_fan
+            name: Light
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: fan.ceiling_fan
+            name: Fan
+            features:
+              - type: fan-speed
+
       # ===== Cameras (Vivint) =====
       - type: grid
         title: Cameras
