@@ -1,7 +1,7 @@
 # -----------------------------------------------------------------------------
 # Automation: Disarm when I Arrive Home
-# When I enter the home zone, this automation:
-# 1. Disarms the Vivint security system using a secret code.
+# When either of us (Andrew or Wayne) enters the home zone, this automation:
+# 1. Disarms the Vivint security system using a secret code, if it is armed.
 # 2. Opens the garage door.
 # -----------------------------------------------------------------------------
 alias: Home Disarm when I Arrive Home
@@ -9,30 +9,27 @@ id: "home_disarm_when_i_arrive_home"
 mode: single
 
 # -----------------------------------------------------------------------------
-# Triggers: Fires when I enter the 'home' zone.
+# Triggers: Fires when either person arrives home. A zone trigger would also
+# fire when a phone that lost its location finds it again at home, which could
+# disarm the alarm and open the garage door overnight. 'not_from' prevents that.
 # -----------------------------------------------------------------------------
 trigger:
-  - platform: zone
-    entity_id: person.andrew
-    zone: zone.home
-    event: enter
+  - platform: state
+    entity_id:
+      - person.andrew
+      - person.wayne
+    not_from:
+      - "unknown"
+      - "unavailable"
+    to: "home"
 
 # -----------------------------------------------------------------------------
-# Conditions
-#  A. Only proceed if the alarm panel is *not* already disarmed for at least 1
-#     minute. This prevents the automation from retriggering if the system is
-#     already disarmed.
-#  B. Only proceed if the garage door is *not* already open. Prevents sending
-#     another open command if it’s already open.
+# Conditions: Only proceed if the garage door is *not* already open. Prevents
+# sending another open command if it’s already open. The alarm isn't checked
+# here: it stays disarmed while someone is home, and the garage door should
+# still open for the other person.
 # -----------------------------------------------------------------------------
 condition:
-  - condition: not
-    conditions:
-      - condition: state
-        entity_id: alarm_control_panel.arming_state
-        state: "disarmed"
-        for: "00:01:00"
-
   - condition: not
     conditions:
       - condition: state

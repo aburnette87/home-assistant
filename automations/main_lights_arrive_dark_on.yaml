@@ -1,19 +1,25 @@
 # -----------------------------------------------------------------------------
-# Automation: Triggers when I enter the 'home' zone, but only turns on the main
-# lights if the sun is already below the horizon.
+# Automation: Triggers when either of us (Andrew or Wayne) arrives home, but only
+# turns on the main lights if the sun is already below the horizon.
 # -----------------------------------------------------------------------------
 alias: Main Light on when I Arrive Home and it's Dark
 id: "main_light_on_when_i_arrive_home_and_its_dark"
 mode: single
 
 # -----------------------------------------------------------------------------
-# Trigger: Fires when person.andrew enters the 'home' zone.
+# Trigger: Fires when either person arrives home. A zone trigger would also fire
+# when a phone that lost its location finds it again at home, which could turn
+# the lights on overnight. 'not_from' prevents that.
 # -----------------------------------------------------------------------------
 trigger:
-  - platform: zone
-    entity_id: person.andrew
-    zone: zone.home
-    event: enter
+  - platform: state
+    entity_id:
+      - person.andrew
+      - person.wayne
+    not_from:
+      - "unknown"
+      - "unavailable"
+    to: "home"
 
 # -----------------------------------------------------------------------------
 # Condition: Only run if the sun has already set.
