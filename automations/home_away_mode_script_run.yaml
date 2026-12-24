@@ -1,24 +1,38 @@
 # -----------------------------------------------------------------------------
-# Automation: When I leave the 'home' zone, this automation calls the
-# 'away_mode' script.
+# Automation: When the last of us (Andrew or Wayne) leaves the 'home' zone, this
+# automation calls the 'away_mode' script.
 # -----------------------------------------------------------------------------
 alias: Away Mode Script Run when I Leave Home
 id: "away_mode_script_run_when_i_leave_home"
 mode: single
 
 # -----------------------------------------------------------------------------
-# Triggers: Fires when person.andrew leaves the home zone.
+# Triggers: Fires when either person leaves the home zone.
 # -----------------------------------------------------------------------------
 trigger:
   - platform: zone
-    entity_id: person.andrew
+    entity_id:
+      - person.andrew
+      - person.wayne
     zone: zone.home
     event: leave
 
 # -----------------------------------------------------------------------------
-# Conditions: None specified — will always run the away_mode script.
+# Conditions: Only run if nobody is home. A person whose location is unknown or
+# unavailable might still be home, so that also stops the automation.
 # -----------------------------------------------------------------------------
-condition: []
+condition:
+  - condition: not
+    conditions:
+      - condition: state
+        entity_id:
+          - person.andrew
+          - person.wayne
+        match: any
+        state:
+          - "home"
+          - "unknown"
+          - "unavailable"
 
 # -----------------------------------------------------------------------------
 # Actions: Executes the away_mode script.

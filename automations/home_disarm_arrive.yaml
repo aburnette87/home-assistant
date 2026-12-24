@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 # Automation: Disarm when I Arrive Home
-# When I enter the home zone, this automation:
+# When either of us (Andrew or Wayne) enters the home zone, this automation:
 # 1. Disarms the Vivint security system using a secret code.
 # 2. Opens the garage door.
 # -----------------------------------------------------------------------------
@@ -9,13 +9,19 @@ id: "home_disarm_when_i_arrive_home"
 mode: single
 
 # -----------------------------------------------------------------------------
-# Triggers: Fires when I enter the 'home' zone.
+# Triggers: Fires when either person arrives home. A zone trigger would also
+# fire when a phone that lost its location finds it again at home, which could
+# disarm the alarm and open the garage door overnight. 'not_from' prevents that.
 # -----------------------------------------------------------------------------
 trigger:
-  - platform: zone
-    entity_id: person.andrew
-    zone: zone.home
-    event: enter
+  - platform: state
+    entity_id:
+      - person.andrew
+      - person.wayne
+    not_from:
+      - "unknown"
+      - "unavailable"
+    to: "home"
 
 # -----------------------------------------------------------------------------
 # Conditions
