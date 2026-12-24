@@ -1,7 +1,8 @@
 # -----------------------------------------------------------------------------
 # Script: Away Mode
 # Purpose: Used for the "Run Away Mode Script when I Leave Home" automation.
-# Turns off lights, closes garage, disarms the alarm, and shuts down HVAC.
+# Turns off lights, arms the alarm (if the interior garage door is closed),
+# shuts down HVAC, and closes the garage.
 # -----------------------------------------------------------------------------
 alias: Away Mode
 description: Used for 'Run Away Mode Script when I Leave Home' automation
@@ -27,10 +28,17 @@ sequence:
     target:
       entity_id: light.ceiling_fan
 
-  # Arm the Vivint alarm in Away mode
-  - service: alarm_control_panel.alarm_arm_away
-    target:
-      entity_id: alarm_control_panel.arming_state
+  # Arm the Vivint alarm in Away mode, only if the interior garage door is
+  # closed ('off'). If it is open or its state is unknown, the alarm is not
+  # armed, because the door moving would set it off.
+  - if:
+      - condition: state
+        entity_id: binary_sensor.interior_garage_door
+        state: "off"
+    then:
+      - service: alarm_control_panel.alarm_arm_away
+        target:
+          entity_id: alarm_control_panel.arming_state
 
   # Set Ecobee thermostat to HVAC mode 'off'
   - service: climate.set_hvac_mode
