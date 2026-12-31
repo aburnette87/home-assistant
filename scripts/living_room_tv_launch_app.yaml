@@ -38,19 +38,23 @@ variables:
 # -----------------------------------------------------------------------------
 sequence:
   # Wake the TV if it isn't on, and give Tizen a moment to start
+  # (it reports playing or paused, not on, while an app plays a video)
   - if:
       - condition: not
         conditions:
           - condition: state
             entity_id: media_player.living_room_samsung_qn90aa_75_tv
-            state: "on"
+            state:
+              - "on"
+              - playing
+              - paused
     then:
       # Up to 3 minutes: right after turning off, the TV can ignore
       # wake requests for a few minutes (the turn-on script retries).
       - action: script.turn_on
         target:
           entity_id: script.living_room_tv_turn_on
-      - wait_template: "{{ is_state('media_player.living_room_samsung_qn90aa_75_tv', 'on') }}"
+      - wait_template: "{{ states('media_player.living_room_samsung_qn90aa_75_tv') in ['on', 'playing', 'paused'] }}"
         timeout: "00:03:15"
         continue_on_timeout: false
       - delay:

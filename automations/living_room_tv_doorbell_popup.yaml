@@ -22,14 +22,18 @@ trigger:
       entity_id: binary_sensor.doorbell_motion
 
 # -----------------------------------------------------------------------------
-# Conditions: Only while the TV is on (Samstream would otherwise turn it on),
-# and not while a camera is already open full screen. The popup would replace
+# Conditions: Only while the TV is on (Samstream would otherwise turn it on).
+# The TV reports playing or paused, not on, while an app plays a video. Also
+# not while a camera is already open full screen. The popup would replace
 # that camera, then close it after 30 seconds.
 # -----------------------------------------------------------------------------
 condition:
   - condition: state
     entity_id: media_player.living_room_samsung_qn90aa_75_tv
-    state: "on"
+    state:
+      - "on"
+      - playing
+      - paused
   - condition: not
     conditions:
       - condition: state
