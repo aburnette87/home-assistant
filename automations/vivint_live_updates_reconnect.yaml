@@ -1,0 +1,45 @@
+# -----------------------------------------------------------------------------
+# Automation: Reloads the Vivint integration when its live updates stop.
+#
+# Vivint sends motion and doorbell events over a live connection (PubNub). One
+# network drop ends that connection, and the integration never reopens it. Doors
+# and locks still update every 5 minutes, so it looks fine, but motion never
+# arrives and the living room TV popups stop.
+# Known problem: https://github.com/natekspencer/ha-vivint/issues/210
+# Delete this automation if the integration starts reconnecting by itself.
+# -----------------------------------------------------------------------------
+alias: Vivint - Live Updates Reconnect
+id: "vivint_live_updates_reconnect"
+mode: single
+max_exceeded: silent
+
+# -----------------------------------------------------------------------------
+# Triggers: Fires when PubNub logs that it gave up. Only Vivint uses PubNub
+# here. Needs fire_event in integrations/system_log.yaml.
+# -----------------------------------------------------------------------------
+trigger:
+  - trigger: event
+    event_type: system_log_event
+    event_data:
+      name: pubnub
+
+# -----------------------------------------------------------------------------
+# Conditions: Only the message that means the connection is gone for good.
+# PubNub logs other errors that it recovers from.
+# -----------------------------------------------------------------------------
+condition:
+  - condition: template
+    value_template: >-
+      {{ 'reconnection policy is disabled' in trigger.event.data.message | join(' ') }}
+
+# -----------------------------------------------------------------------------
+# Actions: Gives the network a minute to come back, then reloads Vivint. If the
+# network is still down, Home Assistant keeps retrying the setup by itself.
+# Vivint's entities are unavailable for a few seconds during the reload.
+# -----------------------------------------------------------------------------
+action:
+  - delay:
+      minutes: 1
+  - action: homeassistant.reload_config_entry
+    data:
+      entry_id: "{{ config_entry_id('alarm_control_panel.arming_state') }}"
