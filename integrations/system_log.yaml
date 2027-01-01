@@ -1,0 +1,6 @@
+# System log: sends every logged warning and error as a system_log_event, so
+# automations can react to them.
+# Used by automations/vivint_live_updates_reconnect.yaml.
+# Applied at startup only, so a change here needs a full restart.
+system_log:
+  fire_event: true
