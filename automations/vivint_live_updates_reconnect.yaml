@@ -41,5 +41,5 @@ action:
   - delay:
       minutes: 1
   - action: homeassistant.reload_config_entry
-    target:
-      entity_id: alarm_control_panel.arming_state
+    data:
+      entry_id: "{{ config_entry_id('alarm_control_panel.arming_state') }}"
